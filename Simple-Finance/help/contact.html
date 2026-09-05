@@ -11,10 +11,13 @@
 <link rel="apple-touch-icon" href="../help/img/logo-180.png">
 <meta property="og:title" content="Contact Simple Finance support">
 <meta property="og:description" content="How to reach Simple Finance support — in the app for the fastest reply, or by email.">
-<meta property="og:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/logo-512.png">
+<meta property="og:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simple-apps-llc.github.io/Simple-Finance/help/contact.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/og-card.jpg">
 <style>
 :root{
   --ink:#0C1F36; --body:#41525F; --muted:#788994;
@@ -36,7 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--body);
   font:16px/1.68 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
-.wrap{max-width:900px;margin:0 auto;padding:0 var(--gutter) 96px}
+.wrap{max-width:min(94vw,1600px);margin:0 auto;padding:0 var(--gutter) 96px}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{color:var(--ink);letter-spacing:-.022em;line-height:1.22}
@@ -49,7 +52,7 @@ p{margin:14px 0}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--line)}
-.bar-in{max-width:900px;margin:0 auto;padding:11px var(--gutter);display:flex;
+.bar-in{max-width:min(94vw,1600px);margin:0 auto;padding:11px var(--gutter);display:flex;
   align-items:center;gap:13px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:650;
   font-size:15.5px;letter-spacing:-.017em}
@@ -58,6 +61,8 @@ p{margin:14px 0}
 .navlink{color:var(--muted);font-weight:600;font-size:14px;letter-spacing:-.01em;
   white-space:nowrap}
 .navlink:hover{color:var(--accent);text-decoration:none}
+.navlink.active{color:var(--ink)}
+.navlink.active::after{content:"";display:block;height:2px;border-radius:2px;background:var(--accent);margin-top:3px}
 /* Four links plus the platform toggle will not fit a phone. Privacy is the one
    that drops: it is in the footer of every page and it is where people look
    for it anyway. Everything else stays reachable at every width. */
@@ -86,11 +91,22 @@ p{margin:14px 0}
 
 /* ── hero ────────────────────────────────────────────────── */
 .hero{background:linear-gradient(155deg,#0C1F36 0%,#123246 48%,#0E4A44 100%);
-  border-radius:22px;padding:38px 34px 34px;margin:26px 0 8px;position:relative;
+  border-radius:22px;padding:24px 32px;margin:20px 0 8px;position:relative;
   overflow:hidden;box-shadow:var(--shadow-lg)}
 .hero::after{content:"";position:absolute;inset:auto -60px -110px auto;width:300px;
   height:300px;border-radius:50%;background:radial-gradient(circle,rgba(25,216,166,.34),transparent 68%)}
-.hero-top{display:flex;align-items:center;gap:15px;margin-bottom:18px;position:relative}
+.hero-top{display:flex;align-items:center;gap:15px;margin-bottom:12px;position:relative}
+.hero-copy{min-width:0;position:relative}
+.hero-aside{min-width:0;position:relative}
+@media(min-width:880px){
+  .hero:has(.hero-aside),.hero.lead:has(.hero-aside){display:grid;
+    grid-template-columns:1fr auto;column-gap:48px;align-items:center}
+  .hero-aside{justify-self:end}
+  .hero-aside .stats{flex-direction:column;align-items:flex-start;gap:9px;margin-top:0}
+  .hero .hero-top,.hero.lead .hero-top{margin-bottom:10px}
+  .hero.lead .hero-copy .tag{margin-bottom:0}
+  .hero-aside .cta-note{margin-top:14px}
+}
 .hero-top img{width:58px;height:58px;border-radius:14px;
   box-shadow:0 8px 24px -6px rgba(0,0,0,.55)}
 .hero h1{color:#fff;font-size:33px;margin:0}
@@ -159,6 +175,7 @@ summary:hover{color:var(--accent)}
   transition:transform .2s}
 details[open] .caret{transform:rotate(90deg);color:var(--accent)}
 .ans{padding:2px 18px 18px;border-top:1px solid var(--line);margin-top:-1px}
+.ans p,.ans ul{max-width:74ch}
 .ans p:first-child{margin-top:14px}
 .ans ul{margin:13px 0;padding-left:21px}
 .ans li{margin:6px 0}
@@ -182,8 +199,16 @@ details[open] .caret{transform:rotate(90deg);color:var(--accent)}
 .shot.tall img{width:min(232px,46vw);border-radius:20px}
 .shot.watch img{width:min(180px,40vw);border-radius:34px;background:#000;
   border:3px solid #1a1a1a;box-shadow:var(--shadow-lg)}
-.shots::-webkit-scrollbar{height:7px}
-.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+/* Make horizontal scroll obvious: a persistent accent scrollbar + a right-edge
+   fade that hints there's more to the right. */
+.shots,.showcase,.posters{scrollbar-color:var(--accent) transparent;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+.shots::-webkit-scrollbar,.showcase::-webkit-scrollbar,.posters::-webkit-scrollbar{height:9px}
+.shots::-webkit-scrollbar-thumb,.showcase::-webkit-scrollbar-thumb,.posters::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px}
+.shots::-webkit-scrollbar-track,.showcase::-webkit-scrollbar-track,.posters::-webkit-scrollbar-track{
+  background:var(--line);border-radius:99px}
 
 /* ── misc ────────────────────────────────────────────────── */
 .crumb{font-size:13px;color:var(--muted);margin:24px 0 12px}
@@ -218,11 +243,12 @@ footer a:hover{color:var(--accent)}
 footer .fl{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10px}
 /* ── landing page ────────────────────────────────────────── */
-.hero.lead{padding:52px 40px 46px}
-.hero.lead h1{font-size:44px;letter-spacing:-.03em;margin:0 0 12px}
+.hero.lead{padding:26px 40px}
+.hero.lead h1{font-size:40px;letter-spacing:-.03em;margin:0}
 .hero.lead .tag{color:#BFE3D8;font-size:19px;line-height:1.55;max-width:34ch;margin:0}
-.hero.lead .hero-top{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:6px}
-.hero.lead .hero-top img{width:84px;height:84px;border-radius:19px}
+.hero.lead .hero-top{flex-direction:row;align-items:center;gap:18px;margin-bottom:4px}
+.hero.lead .hero-top img{width:66px;height:66px}
+.hero.lead .hero-top img{border-radius:16px}
 /* Apple's badge is the artwork; we only give it a hit area and clear space.
    No background, no border, no shadow — modifying the badge is not allowed. */
 .cta{display:inline-block;line-height:0;transition:opacity .16s,transform .16s}
@@ -241,6 +267,15 @@ footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10
   padding:34px 32px;margin:44px 0 0;color:#C8DCD9;box-shadow:var(--shadow-lg)}
 .band h2{color:#fff;margin:0 0 10px;font-size:23px}
 .band p{margin:10px 0;max-width:62ch}
+.band2{display:grid;gap:32px}
+@media(min-width:880px){.band2{grid-template-columns:1.35fr 1fr;align-items:center;gap:52px}}
+.band-copy p{max-width:60ch}
+.band-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.band-list li{position:relative;padding-left:30px;color:#DCEDE9;font-size:15px;line-height:1.5}
+.band-list li::before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;
+  border-radius:50%;background:rgba(75,231,182,.16);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234BE7B6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
 .band b{color:#4BE7B6}
 /* 🔴 The bleed MUST equal the gutter. Hard-coded -22px against a gutter that
    drops to 16px on phones made this 387px wide inside a 375px viewport, and the
@@ -335,6 +370,8 @@ footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10
   .hero.lead{padding:32px 22px}.hero.lead h1{font-size:32px}
   .hero.lead .tag{font-size:17px}.hero.lead .hero-top img{width:66px;height:66px}
 }
+.scrollhint{color:var(--muted);font-size:13px;margin:16px 0 0;display:flex;align-items:center;gap:7px}
+.scrollhint::after{content:"→";color:var(--accent);font-weight:700}
 .tk{white-space:nowrap}
 /* showcase & poster strips carry data-plat=mac|ios|ipad; show only the active one */
 html[data-p=mac] [data-plat=ios],html[data-p=mac] [data-plat=ipad],
@@ -446,6 +483,45 @@ and we will work from that.</p>
   document.addEventListener('click',function(e){
     var b=e.target.closest('.seg button');if(b)set(b.dataset.p,true);});
 
+  // Highlight the current page in the nav.
+  (function(){var here=(location.pathname.split('/').pop()||'index.html');
+   var inHelp=/\/help\//.test(location.pathname);
+   document.querySelectorAll('.navlink').forEach(function(a){
+     var seg=a.getAttribute('href').split('/').pop();
+     if(seg===here || (inHelp && a.getAttribute('href').indexOf('support.html')>=0)) a.classList.add('active');
+   });})();
+  // Horizontal-scroll arrows: wrap every overflowing strip and add < > buttons.
+  var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  function mkBtn(dir,strip){
+    var b=document.createElement('button');
+    b.className='scroll-btn '+dir; b.type='button';
+    b.setAttribute('aria-label',dir==='left'?'Scroll left':'Scroll right');
+    b.innerHTML=CH; if(dir==='left') b.style.transform='translateY(-50%) rotate(180deg)';
+    b.addEventListener('click',function(){
+      strip.scrollBy({left:(dir==='left'?-1:1)*strip.clientWidth*0.85,behavior:'smooth'});});
+    return b;
+  }
+  function arm(strip){
+    if(strip.dataset.armed) return; 
+    if(strip.scrollWidth-strip.clientWidth<8) return; // fits, no arrows
+    strip.dataset.armed='1';
+    var wrap=document.createElement('div'); wrap.className='strip-wrap';
+    strip.parentNode.insertBefore(wrap,strip); wrap.appendChild(strip);
+    var L=mkBtn('left',strip), R=mkBtn('right',strip);
+    wrap.appendChild(L); wrap.appendChild(R);
+    function upd(){
+      L.hidden = strip.scrollLeft<8;
+      R.hidden = strip.scrollLeft >= strip.scrollWidth-strip.clientWidth-8;
+    }
+    strip.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd); upd();
+  }
+  function armAll(){document.querySelectorAll('.shots,.showcase,.posters').forEach(arm);}
+  window.addEventListener('load',armAll);
+  // re-check after the platform toggle changes which strips are visible
+  document.addEventListener('click',function(e){ if(e.target.closest('.seg button')) setTimeout(armAll,60); });
+  setTimeout(armAll,300);
+
   var box=document.getElementById('q'),list=document.getElementById('results'),idx=null;
   if(!box)return;
   function load(){return idx?Promise.resolve(idx):
@@ -472,6 +548,7 @@ and we will work from that.</p>
            '<span class="in">A person reads every message</span></a></li>';
       });},110);
   });
+
 })();
 </script>
 </body></html>

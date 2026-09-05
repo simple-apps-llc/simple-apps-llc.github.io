@@ -11,10 +11,13 @@
 <link rel="apple-touch-icon" href="help/img/logo-180.png">
 <meta property="og:title" content="Simple Finance — private budgeting for Mac, iPhone and iPad">
 <meta property="og:description" content="Budgets, net worth, bills and retirement planning that never ask for your bank password. Your data stays on your device and in your own iCloud.">
-<meta property="og:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/logo-512.png">
+<meta property="og:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simple-apps-llc.github.io/Simple-Finance/index.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/og-card.jpg">
 <style>
 :root{
   --ink:#0C1F36; --body:#41525F; --muted:#788994;
@@ -36,7 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--body);
   font:16px/1.68 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
-.wrap{max-width:900px;margin:0 auto;padding:0 var(--gutter) 96px}
+.wrap{max-width:min(94vw,1600px);margin:0 auto;padding:0 var(--gutter) 96px}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 h1,h2,h3{color:var(--ink);letter-spacing:-.022em;line-height:1.22}
@@ -49,7 +52,7 @@ p{margin:14px 0}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--line)}
-.bar-in{max-width:900px;margin:0 auto;padding:11px var(--gutter);display:flex;
+.bar-in{max-width:min(94vw,1600px);margin:0 auto;padding:11px var(--gutter);display:flex;
   align-items:center;gap:13px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:650;
   font-size:15.5px;letter-spacing:-.017em}
@@ -58,6 +61,8 @@ p{margin:14px 0}
 .navlink{color:var(--muted);font-weight:600;font-size:14px;letter-spacing:-.01em;
   white-space:nowrap}
 .navlink:hover{color:var(--accent);text-decoration:none}
+.navlink.active{color:var(--ink)}
+.navlink.active::after{content:"";display:block;height:2px;border-radius:2px;background:var(--accent);margin-top:3px}
 /* Four links plus the platform toggle will not fit a phone. Privacy is the one
    that drops: it is in the footer of every page and it is where people look
    for it anyway. Everything else stays reachable at every width. */
@@ -86,11 +91,22 @@ p{margin:14px 0}
 
 /* ── hero ────────────────────────────────────────────────── */
 .hero{background:linear-gradient(155deg,#0C1F36 0%,#123246 48%,#0E4A44 100%);
-  border-radius:22px;padding:38px 34px 34px;margin:26px 0 8px;position:relative;
+  border-radius:22px;padding:24px 32px;margin:20px 0 8px;position:relative;
   overflow:hidden;box-shadow:var(--shadow-lg)}
 .hero::after{content:"";position:absolute;inset:auto -60px -110px auto;width:300px;
   height:300px;border-radius:50%;background:radial-gradient(circle,rgba(25,216,166,.34),transparent 68%)}
-.hero-top{display:flex;align-items:center;gap:15px;margin-bottom:18px;position:relative}
+.hero-top{display:flex;align-items:center;gap:15px;margin-bottom:12px;position:relative}
+.hero-copy{min-width:0;position:relative}
+.hero-aside{min-width:0;position:relative}
+@media(min-width:880px){
+  .hero:has(.hero-aside),.hero.lead:has(.hero-aside){display:grid;
+    grid-template-columns:1fr auto;column-gap:48px;align-items:center}
+  .hero-aside{justify-self:end}
+  .hero-aside .stats{flex-direction:column;align-items:flex-start;gap:9px;margin-top:0}
+  .hero .hero-top,.hero.lead .hero-top{margin-bottom:10px}
+  .hero.lead .hero-copy .tag{margin-bottom:0}
+  .hero-aside .cta-note{margin-top:14px}
+}
 .hero-top img{width:58px;height:58px;border-radius:14px;
   box-shadow:0 8px 24px -6px rgba(0,0,0,.55)}
 .hero h1{color:#fff;font-size:33px;margin:0}
@@ -159,6 +175,7 @@ summary:hover{color:var(--accent)}
   transition:transform .2s}
 details[open] .caret{transform:rotate(90deg);color:var(--accent)}
 .ans{padding:2px 18px 18px;border-top:1px solid var(--line);margin-top:-1px}
+.ans p,.ans ul{max-width:74ch}
 .ans p:first-child{margin-top:14px}
 .ans ul{margin:13px 0;padding-left:21px}
 .ans li{margin:6px 0}
@@ -182,8 +199,16 @@ details[open] .caret{transform:rotate(90deg);color:var(--accent)}
 .shot.tall img{width:min(232px,46vw);border-radius:20px}
 .shot.watch img{width:min(180px,40vw);border-radius:34px;background:#000;
   border:3px solid #1a1a1a;box-shadow:var(--shadow-lg)}
-.shots::-webkit-scrollbar{height:7px}
-.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+/* Make horizontal scroll obvious: a persistent accent scrollbar + a right-edge
+   fade that hints there's more to the right. */
+.shots,.showcase,.posters{scrollbar-color:var(--accent) transparent;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
+.shots::-webkit-scrollbar,.showcase::-webkit-scrollbar,.posters::-webkit-scrollbar{height:9px}
+.shots::-webkit-scrollbar-thumb,.showcase::-webkit-scrollbar-thumb,.posters::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--accent) 55%,transparent);border-radius:99px}
+.shots::-webkit-scrollbar-track,.showcase::-webkit-scrollbar-track,.posters::-webkit-scrollbar-track{
+  background:var(--line);border-radius:99px}
 
 /* ── misc ────────────────────────────────────────────────── */
 .crumb{font-size:13px;color:var(--muted);margin:24px 0 12px}
@@ -218,11 +243,12 @@ footer a:hover{color:var(--accent)}
 footer .fl{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10px}
 /* ── landing page ────────────────────────────────────────── */
-.hero.lead{padding:52px 40px 46px}
-.hero.lead h1{font-size:44px;letter-spacing:-.03em;margin:0 0 12px}
+.hero.lead{padding:26px 40px}
+.hero.lead h1{font-size:40px;letter-spacing:-.03em;margin:0}
 .hero.lead .tag{color:#BFE3D8;font-size:19px;line-height:1.55;max-width:34ch;margin:0}
-.hero.lead .hero-top{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:6px}
-.hero.lead .hero-top img{width:84px;height:84px;border-radius:19px}
+.hero.lead .hero-top{flex-direction:row;align-items:center;gap:18px;margin-bottom:4px}
+.hero.lead .hero-top img{width:66px;height:66px}
+.hero.lead .hero-top img{border-radius:16px}
 /* Apple's badge is the artwork; we only give it a hit area and clear space.
    No background, no border, no shadow — modifying the badge is not allowed. */
 .cta{display:inline-block;line-height:0;transition:opacity .16s,transform .16s}
@@ -241,6 +267,15 @@ footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10
   padding:34px 32px;margin:44px 0 0;color:#C8DCD9;box-shadow:var(--shadow-lg)}
 .band h2{color:#fff;margin:0 0 10px;font-size:23px}
 .band p{margin:10px 0;max-width:62ch}
+.band2{display:grid;gap:32px}
+@media(min-width:880px){.band2{grid-template-columns:1.35fr 1fr;align-items:center;gap:52px}}
+.band-copy p{max-width:60ch}
+.band-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.band-list li{position:relative;padding-left:30px;color:#DCEDE9;font-size:15px;line-height:1.5}
+.band-list li::before{content:"";position:absolute;left:0;top:3px;width:19px;height:19px;
+  border-radius:50%;background:rgba(75,231,182,.16);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234BE7B6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
 .band b{color:#4BE7B6}
 /* 🔴 The bleed MUST equal the gutter. Hard-coded -22px against a gutter that
    drops to 16px on phones made this 387px wide inside a 375px viewport, and the
@@ -335,6 +370,8 @@ footer img{width:26px;height:26px;border-radius:7px;opacity:.75;margin-bottom:10
   .hero.lead{padding:32px 22px}.hero.lead h1{font-size:32px}
   .hero.lead .tag{font-size:17px}.hero.lead .hero-top img{width:66px;height:66px}
 }
+.scrollhint{color:var(--muted);font-size:13px;margin:16px 0 0;display:flex;align-items:center;gap:7px}
+.scrollhint::after{content:"→";color:var(--accent);font-weight:700}
 .tk{white-space:nowrap}
 /* showcase & poster strips carry data-plat=mac|ios|ipad; show only the active one */
 html[data-p=mac] [data-plat=ios],html[data-p=mac] [data-plat=ipad],
@@ -376,12 +413,15 @@ html[data-p=mac] [data-only=ios]{display:none}
 </div></div>
 <div class="wrap">
 <div class="hero lead">
+<div class="hero-copy">
 <div class="hero-top">
   <img src="help/img/logo-180.png" alt="Simple Finance" width="84" height="84">
   <div><h1>Simple Finance</h1>
   <p class="tag">Your whole financial life in one app &mdash; and on nobody's
   server but Apple's.</p></div>
 </div>
+</div>
+<div class="hero-aside">
 <div class="cta-row"><a class="cta" href="https://apps.apple.com/app/id6777039726"
   aria-label="Download Simple Finance on the App Store">
   <img src="help/img/appstore-badge-white.svg" alt="Download on the App Store"
@@ -389,7 +429,8 @@ html[data-p=mac] [data-only=ios]{display:none}
 <p class="cta-note">Mac &middot; iPhone &middot; iPad &middot; Apple Watch.<br>
 No bank login. No account to create.</p>
 </div>
-<div class="posters" data-plat="mac"><figure class="poster mac"><picture><source srcset="help/img/poster_mac_0.webp" type="image/webp"><img src="help/img/poster_mac_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_1.webp" type="image/webp"><img src="help/img/poster_mac_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_2.webp" type="image/webp"><img src="help/img/poster_mac_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_3.webp" type="image/webp"><img src="help/img/poster_mac_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_4.webp" type="image/webp"><img src="help/img/poster_mac_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure></div><div class="posters" data-plat="ios"><figure class="poster ios"><picture><source srcset="help/img/poster_ios_0.webp" type="image/webp"><img src="help/img/poster_ios_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_1.webp" type="image/webp"><img src="help/img/poster_ios_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_2.webp" type="image/webp"><img src="help/img/poster_ios_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_3.webp" type="image/webp"><img src="help/img/poster_ios_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_4.webp" type="image/webp"><img src="help/img/poster_ios_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure></div><div class="posters" data-plat="ipad"><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_0.webp" type="image/webp"><img src="help/img/poster_ipad_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_1.webp" type="image/webp"><img src="help/img/poster_ipad_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_2.webp" type="image/webp"><img src="help/img/poster_ipad_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_3.webp" type="image/webp"><img src="help/img/poster_ipad_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_4.webp" type="image/webp"><img src="help/img/poster_ipad_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure></div>
+</div>
+<div class="posters" data-plat="mac"><figure class="poster mac"><picture><source srcset="help/img/poster_mac_0.webp" type="image/webp"><img src="help/img/poster_mac_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_1.webp" type="image/webp"><img src="help/img/poster_mac_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_2.webp" type="image/webp"><img src="help/img/poster_mac_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_3.webp" type="image/webp"><img src="help/img/poster_mac_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_4.webp" type="image/webp"><img src="help/img/poster_mac_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_5.webp" type="image/webp"><img src="help/img/poster_mac_5.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_6.webp" type="image/webp"><img src="help/img/poster_mac_6.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_7.webp" type="image/webp"><img src="help/img/poster_mac_7.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_8.webp" type="image/webp"><img src="help/img/poster_mac_8.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure><figure class="poster mac"><picture><source srcset="help/img/poster_mac_9.webp" type="image/webp"><img src="help/img/poster_mac_9.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="1600" height="1000"></picture></figure></div><div class="posters" data-plat="ios"><figure class="poster ios"><picture><source srcset="help/img/poster_ios_0.webp" type="image/webp"><img src="help/img/poster_ios_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_1.webp" type="image/webp"><img src="help/img/poster_ios_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_2.webp" type="image/webp"><img src="help/img/poster_ios_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_3.webp" type="image/webp"><img src="help/img/poster_ios_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_4.webp" type="image/webp"><img src="help/img/poster_ios_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_5.webp" type="image/webp"><img src="help/img/poster_ios_5.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_6.webp" type="image/webp"><img src="help/img/poster_ios_6.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_7.webp" type="image/webp"><img src="help/img/poster_ios_7.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_8.webp" type="image/webp"><img src="help/img/poster_ios_8.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure><figure class="poster ios"><picture><source srcset="help/img/poster_ios_9.webp" type="image/webp"><img src="help/img/poster_ios_9.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="1521"></picture></figure></div><div class="posters" data-plat="ipad"><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_0.webp" type="image/webp"><img src="help/img/poster_ipad_0.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_1.webp" type="image/webp"><img src="help/img/poster_ipad_1.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_2.webp" type="image/webp"><img src="help/img/poster_ipad_2.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_3.webp" type="image/webp"><img src="help/img/poster_ipad_3.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_4.webp" type="image/webp"><img src="help/img/poster_ipad_4.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_5.webp" type="image/webp"><img src="help/img/poster_ipad_5.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_6.webp" type="image/webp"><img src="help/img/poster_ipad_6.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_7.webp" type="image/webp"><img src="help/img/poster_ipad_7.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_8.webp" type="image/webp"><img src="help/img/poster_ipad_8.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure><figure class="poster ipad"><picture><source srcset="help/img/poster_ipad_9.webp" type="image/webp"><img src="help/img/poster_ipad_9.jpg" alt="Simple Finance App Store screenshot" loading="lazy" decoding="async" width="700" height="933"></picture></figure></div>
 <div class="trust"><div class="ti"><span class="chip"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.624" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-0.977 -1.029) scale(1.0465)"><circle cx="10" cy="8.5" r="3.4"/><path d="M3.8 19.8a6.5 6.5 0 0 1 10.4-4"/><path d="M15.5 17.8l2 2 3.5-4"/></g></svg></span><div><b>No account</b><span>Nothing to create. Open the app and start.</span></div></div><div class="ti"><span class="chip"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.794" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.632 0.632) scale(0.9474)"><path d="M12 2.5l7.5 3v6c0 4.7-3.1 8.4-7.5 10-4.4-1.6-7.5-5.3-7.5-10v-6z"/><rect x="9.3" y="10.5" width="5.4" height="4.5" rx="1"/><path d="M10.5 10.5V9.3a1.5 1.5 0 0 1 3 0v1.2"/></g></svg></span><div><b>No bank login</b><span>We never ask for, or hold, your bank password.</span></div></div><div class="ti"><span class="chip"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g><path d="M10.6 6.2A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.4 8.4A15.5 15.5 0 0 0 3 12s4 6 9 6a9.4 9.4 0 0 0 3.4-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></g></svg></span><div><b>Nothing collected</b><span>No analytics SDK, no ad tracker, no data sale.</span></div></div><div class="ti"><span class="chip"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.606" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-0.706 -0.706) scale(1.0588)"><circle cx="12" cy="12" r="8.5"/><path d="M14.4 9.4a2.6 2.6 0 0 0-2.4-1.3c-1.5 0-2.5.8-2.5 1.9 0 2.7 5.2 1.4 5.2 4.1 0 1.2-1.1 2-2.7 2a2.8 2.8 0 0 1-2.6-1.4"/><path d="M12 6.5v11"/></g></svg></span><div><b>Free</b><span>The whole app. No trial that expires, no locked tier.</span></div></div></div>
 <a class="banner" href="compare.html">
   <span class="txt"><b>Why Simple&nbsp;Finance instead of YNAB, Monarch or Copilot?</b>
@@ -399,25 +440,31 @@ No bank login. No account to create.</p>
 
 <h2>What it does</h2>
 <div class="feat"><div class="card"><span class="chip tint" style="--c:#34C759"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15.5 3.8A9 9 0 0 1 20.2 8.5L15.5 10z"/></g></svg></span><h3>Budgets that actually close</h3><p>Categories, monthly limits and rings that fill as you spend. Annual budgets and rollover for the bills that do not arrive every month.</p></div><div class="card"><span class="chip tint" style="--c:#00C896"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.000 0.500) scale(1.0000)"><path d="M3 17l5.5-5.5 3.5 3.5L21 6"/><path d="M15 6h6v6"/></g></svg></span><h3>Net worth, all of it</h3><p>Cash, cards, loans, property, stocks and crypto in one number, with the history behind it. Reconcile against your bank in one pass.</p></div><div class="card"><span class="chip tint" style="--c:#FF9F0A"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.545" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-1.200 -1.200) scale(1.1000)"><path d="M4 8h11a4 4 0 0 1 4 4"/><path d="M7 5L4 8l3 3"/><path d="M20 16H9a4 4 0 0 1-4-4"/><path d="M17 19l3-3-3-3"/></g></svg></span><h3>Bills that tell you first</h3><p>Every cadence including biweekly, reminders before they land, and a cash-flow forecast that shows the lowest point your balance will hit.</p></div><div class="card"><span class="chip tint" style="--c:#5E5CE6"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></svg></span><h3>A retirement plan you can stress-test</h3><p>Monte Carlo and real market history against your own numbers, with an investor-grade PDF at the end.</p></div><div class="card"><span class="chip tint" style="--c:#FF375F"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.606" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-0.706 -1.182) scale(1.0588)"><circle cx="9.5" cy="8.5" r="3.2"/><path d="M3.5 19.6a6.2 6.2 0 0 1 12 0"/><path d="M16.5 6a3.2 3.2 0 0 1 0 6.4"/><path d="M17.5 14.6a6.2 6.2 0 0 1 3 4.9"/></g></svg></span><h3>Share exactly as much as you mean to</h3><p>A partner sees everything both ways. Family sees a summary you choose. Friends see one scorecard. All through your own iCloud.</p></div><div class="card"><span class="chip tint" style="--c:#0A84FF"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-1.750 0.000) scale(1.0000)"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></g></svg></span><h3>Fin, on device</h3><p>Ask about your own money in plain language. It runs on Apple&#x27;s on-device model, so the questions never leave your phone.</p></div><div class="card"><span class="chip tint" style="--c:#AF52DE"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7"/><path d="M3 12.5h18"/></g></svg></span><h3>Business money kept separate</h3><p>Invoices, clients, estimates and mileage in their own books, never mixed into your personal totals.</p></div><div class="card"><span class="chip tint" style="--c:#FF9500"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><g><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></g></svg></span><h3>Bring your history with you</h3><p>CSV, OFX, QFX, Excel, or a photo of a statement read by OCR. Columns are matched by content, not headings. Nothing saves until you approve it.</p></div></div>
-<h2>Every day</h2><p class="lede">Log it, find it, and see where the month is going.</p><div class="showcase" data-plat="mac"><figure class="wide"><picture><source srcset="help/img/tour_transactions_mac.webp" type="image/webp"><img src="help/img/tour_transactions_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_recurring_mac.webp" type="image/webp"><img src="help/img/tour_recurring_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_merchants_mac.webp" type="image/webp"><img src="help/img/tour_merchants_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="743"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_trends_mac.webp" type="image/webp"><img src="help/img/tour_trends_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="747"></picture></figure></div><div class="showcase" data-plat="ios"><figure class="tall"><picture><source srcset="help/img/tour_transactions.webp" type="image/webp"><img src="help/img/tour_transactions.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_recurring.webp" type="image/webp"><img src="help/img/tour_recurring.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_moneyflow_3.webp" type="image/webp"><img src="help/img/tour_moneyflow_3.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_trends.webp" type="image/webp"><img src="help/img/tour_trends.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="620" height="1348"></picture></figure></div><div class="showcase" data-plat="ipad"><figure class="wide"><picture><source srcset="help/img/tour_transactions_ipad.webp" type="image/webp"><img src="help/img/tour_transactions_ipad.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="1400" height="1050"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_recurring_ipad.webp" type="image/webp"><img src="help/img/tour_recurring_ipad.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1400" height="1050"></picture></figure></div>
-<div class="band">
+<h2>Every day</h2><p class="lede">Log it, find it, and see where the month is going.</p><div class="showcase" data-plat="mac"><figure class="wide"><picture><source srcset="help/img/tour_transactions_mac.webp" type="image/webp"><img src="help/img/tour_transactions_mac.jpg" alt="Simple Finance on Mac" fetchpriority="high" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_spendcurve_mac.webp" type="image/webp"><img src="help/img/tour_spendcurve_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_recurring_mac.webp" type="image/webp"><img src="help/img/tour_recurring_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_merchants_mac.webp" type="image/webp"><img src="help/img/tour_merchants_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="743"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_trends_mac.webp" type="image/webp"><img src="help/img/tour_trends_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="747"></picture></figure></div><div class="showcase" data-plat="ios"><figure class="tall"><picture><source srcset="help/img/tour_transactions.webp" type="image/webp"><img src="help/img/tour_transactions.jpg" alt="Simple Finance on iPhone" fetchpriority="high" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_moneyflow_budget.webp" type="image/webp"><img src="help/img/tour_moneyflow_budget.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1347"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_recurring.webp" type="image/webp"><img src="help/img/tour_recurring.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_moneyflow_3.webp" type="image/webp"><img src="help/img/tour_moneyflow_3.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_trends.webp" type="image/webp"><img src="help/img/tour_trends.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure></div><div class="showcase" data-plat="ipad"><figure class="wide"><picture><source srcset="help/img/tour_transactions_ipad.webp" type="image/webp"><img src="help/img/tour_transactions_ipad.jpg" alt="Simple Finance on iPad" fetchpriority="high" decoding="async" width="1400" height="1050"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_recurring_ipad.webp" type="image/webp"><img src="help/img/tour_recurring_ipad.jpg" alt="Simple Finance on iPad" loading="lazy" decoding="async" width="1400" height="1050"></picture></figure></div>
+<div class="band band2">
+  <div class="band-copy">
   <h2>It never asks for your bank password</h2>
-  <p>Most budgeting apps work by holding your bank credentials with an
-  aggregator and syncing your transactions through their servers. Simple Finance
-  does not do that, because it has <b>no servers of its own</b> to sync
-  them to.</p>
-  <p>Your data sits on your device and, if you turn sync on, in
-  <b>your own private iCloud</b> &mdash; the same place your photos and messages
-  live. We cannot read it. There is no advertising SDK and no analytics broker in
-  the app. That is why support can never look up your account: there is nothing
-  on our side to look up.</p>
-  <p>It is built independently &mdash; by a small team that uses it every day,
-  not a company whose business is your data. Write to support and a real person
-  answers.</p>
+  <p>Most budgeting apps hold your bank login and route every transaction
+  through their servers. Simple Finance has <b>no servers of its own</b> to
+  route them to.</p>
+  <p>Your money lives on your device &mdash; and, with sync on, in
+  <b>your own private iCloud</b>, right beside your photos and messages. We
+  can&rsquo;t read it, and support can&rsquo;t look up your account, because
+  there is nothing on our side to look up.</p>
+  <p>Built independently, by a small team that uses it every day &mdash; not a
+  company whose business is your data. Write in, and a real person answers.</p>
   <p style="margin-bottom:0"><a href="privacy-policy.html"
   style="color:#4BE7B6;font-weight:600">Read the full privacy policy &rarr;</a></p>
+  </div>
+  <ul class="band-list">
+    <li>No account to create &mdash; open it and start</li>
+    <li>No bank login, ever</li>
+    <li>Your device and your own iCloud</li>
+    <li>No ads, no analytics, no data ever sold</li>
+    <li>Works fully offline</li>
+  </ul>
 </div>
-<h2>Looking further out</h2><p class="lede">Plans, forecasts and a retirement stress-test built from the same figures.</p><div class="showcase" data-plat="mac"><figure class="wide"><picture><source srcset="help/img/tour_planner_mac.webp" type="image/webp"><img src="help/img/tour_planner_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_retcashflow_mac.webp" type="image/webp"><img src="help/img/tour_retcashflow_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_forecast_mac.webp" type="image/webp"><img src="help/img/tour_forecast_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="743"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_projection_mac.webp" type="image/webp"><img src="help/img/tour_projection_mac.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="1280" height="743"></picture></figure></div><div class="showcase" data-plat="ios"><figure class="tall"><picture><source srcset="help/img/tour_retire.webp" type="image/webp"><img src="help/img/tour_retire.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_retanalysis.webp" type="image/webp"><img src="help/img/tour_retanalysis.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_goals.webp" type="image/webp"><img src="help/img/tour_goals.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" loading="lazy" decoding="async" width="620" height="1348"></picture></figure></div><div class="showcase" data-plat="ipad"><figure class="wide"><picture><source srcset="help/img/tour_goals_ipad.webp" type="image/webp"><img src="help/img/tour_goals_ipad.jpg" alt="Simple Finance on {"mac":"Mac","ios":"iPhone","ipad":"iPad"}[plat]" fetchpriority="high" decoding="async" width="1400" height="1050"></picture></figure></div>
+<h2>Looking further out</h2><p class="lede">Plans, forecasts and a retirement stress-test built from the same figures.</p><div class="showcase" data-plat="mac"><figure class="wide"><picture><source srcset="help/img/tour_planner_mac.webp" type="image/webp"><img src="help/img/tour_planner_mac.jpg" alt="Simple Finance on Mac" fetchpriority="high" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_retcashflow_mac.webp" type="image/webp"><img src="help/img/tour_retcashflow_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_retanalysis_mac.webp" type="image/webp"><img src="help/img/tour_retanalysis_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="747"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_forecast_mac.webp" type="image/webp"><img src="help/img/tour_forecast_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="743"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_projection_mac.webp" type="image/webp"><img src="help/img/tour_projection_mac.jpg" alt="Simple Finance on Mac" loading="lazy" decoding="async" width="1280" height="743"></picture></figure></div><div class="showcase" data-plat="ios"><figure class="tall"><picture><source srcset="help/img/tour_retire.webp" type="image/webp"><img src="help/img/tour_retire.jpg" alt="Simple Finance on iPhone" fetchpriority="high" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_retcashflow.webp" type="image/webp"><img src="help/img/tour_retcashflow.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_retanalysis.webp" type="image/webp"><img src="help/img/tour_retanalysis.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_ret_scenario.webp" type="image/webp"><img src="help/img/tour_ret_scenario.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure><figure class="tall"><picture><source srcset="help/img/tour_ret_paths.webp" type="image/webp"><img src="help/img/tour_ret_paths.jpg" alt="Simple Finance on iPhone" loading="lazy" decoding="async" width="620" height="1348"></picture></figure></div><div class="showcase" data-plat="ipad"><figure class="wide"><picture><source srcset="help/img/tour_retinsights_ipad.webp" type="image/webp"><img src="help/img/tour_retinsights_ipad.jpg" alt="Simple Finance on iPad" fetchpriority="high" decoding="async" width="1400" height="1050"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_retlab_ipad.webp" type="image/webp"><img src="help/img/tour_retlab_ipad.jpg" alt="Simple Finance on iPad" loading="lazy" decoding="async" width="1400" height="1050"></picture></figure><figure class="wide"><picture><source srcset="help/img/tour_retcash_ipad.webp" type="image/webp"><img src="help/img/tour_retcash_ipad.jpg" alt="Simple Finance on iPad" loading="lazy" decoding="async" width="1400" height="1050"></picture></figure></div>
 <h2>Getting started</h2>
 <div class="grid">
 <a class="tile" href="support.html"><span class="chip tint" style="--c:#AF52DE"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.848" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.960 0.956) scale(0.9200)"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v4H6.5A2.5 2.5 0 0 1 4 20.5z"/></g></svg></span><span class="txt">
@@ -460,6 +507,45 @@ No bank login. No account to create.</p>
   document.addEventListener('click',function(e){
     var b=e.target.closest('.seg button');if(b)set(b.dataset.p,true);});
 
+  // Highlight the current page in the nav.
+  (function(){var here=(location.pathname.split('/').pop()||'index.html');
+   var inHelp=/\/help\//.test(location.pathname);
+   document.querySelectorAll('.navlink').forEach(function(a){
+     var seg=a.getAttribute('href').split('/').pop();
+     if(seg===here || (inHelp && a.getAttribute('href').indexOf('support.html')>=0)) a.classList.add('active');
+   });})();
+  // Horizontal-scroll arrows: wrap every overflowing strip and add < > buttons.
+  var CH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  function mkBtn(dir,strip){
+    var b=document.createElement('button');
+    b.className='scroll-btn '+dir; b.type='button';
+    b.setAttribute('aria-label',dir==='left'?'Scroll left':'Scroll right');
+    b.innerHTML=CH; if(dir==='left') b.style.transform='translateY(-50%) rotate(180deg)';
+    b.addEventListener('click',function(){
+      strip.scrollBy({left:(dir==='left'?-1:1)*strip.clientWidth*0.85,behavior:'smooth'});});
+    return b;
+  }
+  function arm(strip){
+    if(strip.dataset.armed) return; 
+    if(strip.scrollWidth-strip.clientWidth<8) return; // fits, no arrows
+    strip.dataset.armed='1';
+    var wrap=document.createElement('div'); wrap.className='strip-wrap';
+    strip.parentNode.insertBefore(wrap,strip); wrap.appendChild(strip);
+    var L=mkBtn('left',strip), R=mkBtn('right',strip);
+    wrap.appendChild(L); wrap.appendChild(R);
+    function upd(){
+      L.hidden = strip.scrollLeft<8;
+      R.hidden = strip.scrollLeft >= strip.scrollWidth-strip.clientWidth-8;
+    }
+    strip.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd); upd();
+  }
+  function armAll(){document.querySelectorAll('.shots,.showcase,.posters').forEach(arm);}
+  window.addEventListener('load',armAll);
+  // re-check after the platform toggle changes which strips are visible
+  document.addEventListener('click',function(e){ if(e.target.closest('.seg button')) setTimeout(armAll,60); });
+  setTimeout(armAll,300);
+
   var box=document.getElementById('q'),list=document.getElementById('results'),idx=null;
   if(!box)return;
   function load(){return idx?Promise.resolve(idx):
@@ -486,6 +572,7 @@ No bank login. No account to create.</p>
            '<span class="in">A person reads every message</span></a></li>';
       });},110);
   });
+
 })();
 </script>
 </body></html>
