@@ -1,35 +1,164 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simple Apps &#8212; Privacy &amp; Support</title><style>:root{--bg:#0b0f0c;--card:#11161300;--fg:#e8efe9;--muted:#9aa6a0;--accent:#34c759;--line:#22302a}
+<title>Simple Apps — Simple Finance for Mac, iPhone and iPad</title>
+<meta name="description" content="Simple Finance — your whole financial life in one app, on nobody's server but Apple's. Plus privacy and support for Simple Fitness, Simple Sleep and Simple Pet.">
+<link rel="icon" href="Simple-Finance/help/img/favicon.png">
+<link rel="apple-touch-icon" href="Simple-Finance/help/img/logo-180.png">
+<link rel="canonical" href="https://simple-apps-llc.github.io/">
+<meta property="og:title" content="Simple Apps">
+<meta property="og:description" content="Simple Finance — your whole financial life in one app, and on nobody's server but Apple's.">
+<meta property="og:image" content="https://simple-apps-llc.github.io/Simple-Finance/help/img/og-card.jpg">
+<meta property="og:url" content="https://simple-apps-llc.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* The tokens are the Simple Finance site's, so the bare domain and the product
+   page read as one thing rather than two sites that happen to share a host. */
+:root{
+  --ink:#0C1F36; --body:#41525F; --muted:#788994;
+  --bg:#F4F8F8; --card:#fff; --line:#E2EBEA;
+  --accent:#0A7D62; --accent-ink:#07604B;
+  --shadow:0 1px 2px rgba(12,31,54,.05),0 6px 18px -6px rgba(12,31,54,.09);
+  --shadow-lg:0 2px 4px rgba(12,31,54,.05),0 18px 40px -12px rgba(12,31,54,.18);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#EDF4F2; --body:#BDCBCE; --muted:#88999E;
+    --bg:#0A141C; --card:#111F2A; --line:#1F3340;
+    --accent:#43E2B0; --accent-ink:#6FEDC6;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px -6px rgba(0,0,0,.45);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 18px 40px -12px rgba(0,0,0,.6);
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:760px;margin:0 auto;padding:40px 22px 80px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.badge{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#1f8f43);display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
-h1{font-size:26px;margin:0;letter-spacing:-.02em}
-.sub{color:var(--muted);font-size:14px;margin:2px 0 0}
-h2{font-size:18px;margin:34px 0 8px;letter-spacing:-.01em}
-p,li{color:#d7e0d9}
-a{color:var(--accent);text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--body);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink);text-decoration:none}
 a:hover{text-decoration:underline}
-.muted{color:var(--muted)}
-.card{background:#0f1512;border:1px solid var(--line);border-radius:14px;padding:4px 20px 18px;margin-top:18px}
-ul{padding-left:20px}
-hr{border:none;border-top:1px solid var(--line);margin:34px 0}
-footer{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
-.pill{display:inline-block;background:#13201a;border:1px solid var(--line);color:var(--accent);font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:18px}
-.contact{font-size:17px}</style></head>
-<body><div class="wrap">
-<header><div class="badge">&#128241;</div><div><h1>Simple Apps</h1><p class="sub">Privacy policies &amp; support</p></div></header>
-<p class="muted">Privacy and support pages for the Simple family of apps.</p>
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 72px}
 
-<div class="card"><h2 style="margin-top:14px">&#127947;&#65039; Simple Fitness</h2>
-<p><a href="fitness-privacy.html">Privacy Policy</a> &nbsp;&#183;&nbsp; <a href="fitness-support.html">Support</a></p></div>
-<div class="card"><h2 style="margin-top:14px">&#127769; Simple Sleep</h2>
-<p><a href="sleep-privacy.html">Privacy Policy</a> &nbsp;&#183;&nbsp; <a href="sleep-support.html">Support</a></p></div>
-<div class="card"><h2 style="margin-top:14px">&#128062; Simple Pet</h2>
-<p><a href="pet-privacy.html">Privacy Policy</a> &nbsp;&#183;&nbsp; <a href="pet-support.html">Support</a></p></div>
-<div class="card"><h2 style="margin-top:14px">&#128176; Simple Finance</h2>
-<p><a href="Simple-Finance/privacy-policy.html">Privacy Policy</a> &nbsp;&#183;&nbsp; <a href="Simple-Finance/index.html">Support</a></p></div>
-<footer>Last updated June 28, 2026 &#183; <a href="mailto:simpleapphelp@outlook.com">simpleapphelp@outlook.com</a></footer>
-</div></body></html>
+.bar{border-bottom:1px solid var(--line);background:var(--card)}
+.bar-in{max-width:1040px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:650;letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+.bar .spacer{flex:1}
+.bar a.navlink{color:var(--body);font-size:14.5px;font-weight:500}
+
+/* The lead card. Same gradient as the product page's hero. */
+.hero{background:linear-gradient(155deg,#0C1F36 0%,#123246 48%,#0E4A44 100%);
+  border-radius:22px;padding:34px 32px;margin:26px 0 0;color:#EAF3F1;
+  box-shadow:var(--shadow-lg);overflow:hidden}
+@media(min-width:860px){
+  .hero{display:grid;grid-template-columns:1fr auto;column-gap:48px;align-items:center;
+        padding:40px 44px}
+}
+.hero-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.hero-top img{width:58px;height:58px;border-radius:14px;
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.55)}
+.hero h1{margin:0;font-size:31px;line-height:1.15;letter-spacing:-.022em;color:#fff;font-weight:700}
+.hero .sub{margin:0;font-size:17.5px;line-height:1.5;color:#C9DCD8;max-width:34ch}
+.hero .meta{margin:16px 0 0;font-size:14px;color:#93AFAC}
+.hero-aside{margin-top:22px}
+@media(min-width:860px){.hero-aside{margin-top:0;justify-self:end;text-align:right}}
+.badge img{height:52px;width:auto;display:block}
+@media(min-width:860px){.badge img{margin-left:auto}}
+.explore{display:inline-block;margin-top:14px;color:#8FE9CB;font-weight:600;font-size:15px}
+.explore:hover{color:#B6F2DE}
+
+h2{color:var(--ink);font-size:20px;letter-spacing:-.015em;margin:44px 0 4px;font-weight:650}
+.lede{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+.apps{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.apps{grid-template-columns:repeat(3,1fr)}}
+.app{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 18px 16px;box-shadow:var(--shadow)}
+.app .emoji{font-size:26px;line-height:1;display:block;margin-bottom:9px}
+.app h3{margin:0 0 3px;font-size:16.5px;color:var(--ink);letter-spacing:-.01em;font-weight:650}
+.app p{margin:0 0 11px;font-size:14px;color:var(--muted)}
+.app .links{font-size:14.5px;font-weight:550}
+.app .links .dot{color:var(--muted);margin:0 7px;font-weight:400}
+
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13.5px}
+footer a{color:var(--body)}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="brand" href="index.html">
+    <img src="Simple-Finance/help/img/logo-96.png" alt="" width="28" height="28">
+    <span>Simple&nbsp;Apps</span></a>
+  <span class="spacer"></span>
+  <a class="navlink" href="Simple-Finance/index.html">Simple Finance</a>
+</div></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="hero-top">
+        <img src="Simple-Finance/help/img/logo-180.png" alt="" width="58" height="58">
+        <h1>Simple Finance</h1>
+      </div>
+      <p class="sub">Your whole financial life in one app &mdash; and on nobody's
+      server but Apple's.</p>
+      <p class="meta">Mac &middot; iPhone &middot; iPad &middot; Apple&nbsp;Watch.<br>
+      No bank login. No account to create.</p>
+    </div>
+    <div class="hero-aside">
+      <a class="badge" href="https://apps.apple.com/app/id6777039726"
+         aria-label="Download Simple Finance on the App Store">
+        <img src="Simple-Finance/help/img/appstore-badge-white.svg"
+             alt="Download on the App Store" height="52"></a>
+      <a class="explore" href="Simple-Finance/index.html">See the whole app &rarr;</a>
+    </div>
+  </div>
+
+  <h2>More from Simple Apps</h2>
+  <p class="lede">Privacy policies and support for the rest of the family.</p>
+
+  <div class="apps">
+    <div class="app">
+      <span class="emoji">&#127947;&#65039;</span>
+      <h3>Simple Fitness</h3>
+      <p>Workouts and training, kept on your device.</p>
+      <div class="links">
+        <a href="fitness-privacy.html">Privacy</a><span class="dot">&middot;</span><a href="fitness-support.html">Support</a>
+      </div>
+    </div>
+    <div class="app">
+      <span class="emoji">&#127769;</span>
+      <h3>Simple Sleep</h3>
+      <p>Sleep tracking without an account.</p>
+      <div class="links">
+        <a href="sleep-privacy.html">Privacy</a><span class="dot">&middot;</span><a href="sleep-support.html">Support</a>
+      </div>
+    </div>
+    <div class="app">
+      <span class="emoji">&#128062;</span>
+      <h3>Simple Pet</h3>
+      <p>Your pet's records, on your phone.</p>
+      <div class="links">
+        <a href="pet-privacy.html">Privacy</a><span class="dot">&middot;</span><a href="pet-support.html">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Simple Finance &mdash;
+    <a href="Simple-Finance/privacy-policy.html">Privacy</a> &middot;
+    <a href="Simple-Finance/support.html">Support</a> &middot;
+    <a href="Simple-Finance/help/contact.html">Contact</a><br>
+    <span style="display:inline-block;margin-top:7px">
+      Simple Finance, LLC &middot;
+      <a href="mailto:simpleapphelp@outlook.com">simpleapphelp@outlook.com</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
